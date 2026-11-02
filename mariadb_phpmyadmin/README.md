@@ -30,7 +30,7 @@ Modifiable variables (`MARIADB_ROOT_PASSWORD`, `MARIADB_DATABASE`)
 | Service    | Port |
 | ---------- | ---- |
 | MariaDB    | 3306 |
-| phpMyAdmin | 8081 |
+| phpMyAdmin | 8082 |
  
 Modifiable variables in order (`MARIADB_PORT`, `PHPMYADMIN_PORT`)
 > Example changing host port: `${MARIADB_PORT:-<new_port>}:3306`
@@ -55,7 +55,7 @@ Edit the `volumes:` section in `docker-compose.yml`
 ```bash
    docker compose ps
 ```
-4. Access phpMyAdmin at [http://localhost:8081](http://localhost:8081) <br>Log in with the root user (always named `root`) and the password set in `MARIADB_ROOT_PASSWORD`<br><br>
+4. Access phpMyAdmin at [http://localhost:8082](http://localhost:8082) <br>Log in with the root user (always named `root`) and the password set in `MARIADB_ROOT_PASSWORD`<br><br>
 5. Stop:
 ```bash
    docker compose down

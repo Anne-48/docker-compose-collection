@@ -23,15 +23,15 @@ Ready-to-use docker-compose stacks, pre-configured with data persistence
 docker-compose-collection/
 ├── README.md
 │
-├── postgres_pgadmin/
-│   ├── docker-compose.yml
-│   └── README.md
-│
 ├── mariadb_phpmyadmin/
 │   ├── docker-compose.yml
 │   └── README.md
 │
 ├── mongodb_mongo-express/
+│   ├── docker-compose.yml
+│   └── README.md
+│
+├── postgres_pgadmin/
 │   ├── docker-compose.yml
 │   └── README.md
 │

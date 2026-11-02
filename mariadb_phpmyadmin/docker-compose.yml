@@ -26,7 +26,7 @@ services:
       PMA_HOST: mariadb
       PMA_PORT: 3306
     ports:
-      - ${PHPMYADMIN_PORT:-8081}:80
+      - ${PHPMYADMIN_PORT:-8082}:80
     networks:
       - mariadmin-network
     restart: unless-stopped
