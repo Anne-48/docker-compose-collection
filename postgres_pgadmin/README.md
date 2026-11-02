@@ -1,9 +1,9 @@
-# postgres-pgadmin
+# postgres_pgadmin
 
 PostgreSQL + pgAdmin4<br>
 Pre-configured with pgAdmin connected to Postgres server with data persistence
 
-> **Nota:** intended for personal and local use only
+> **Note:** intended for personal and local use only
 
 ## Requirements
 
@@ -30,7 +30,7 @@ Pre-configured with pgAdmin connected to Postgres server with data persistence
 
 Modifiable variables in order (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `PGADMIN_DEFAULT_EMAIL`, `PGADMIN_DEFAULT_PASSWORD`)
 <br>
-If you change the Postgres service settings, also check and update pgAdmin's, including the JSON block config
+If you change the Postgres service settings make sure to check and update pgAdmin's, including the JSON block config
 
 ## Ports
 
@@ -43,6 +43,8 @@ If you change the Postgres service settings, also check and update pgAdmin's, in
 
 Modifiable variables in order (`POSTGRES_PORT`, `PGADMIN_PORT`)
 
+> Example changing host port: `${POSTGRES_PORT:-<new_port>}:5432`
+
 ## Data persistence
 
 Data is stored locally in:
@@ -52,6 +54,8 @@ Data is stored locally in:
 
 These paths are also modifiable<br>
 Edit the `volumes:` section in `docker-compose.yml`
+
+> Example changing volume: `./your/new/path:/var/lib/postgresql`
 
 ## Usage
 
@@ -64,7 +68,7 @@ Edit the `volumes:` section in `docker-compose.yml`
    ```bash
    docker compose ps
    ```
-4. Access pgAdmin at [http://localhost:8080](http://localhost:8080) - the Postgres server is already registered<br><br>
+4. Access pgAdmin at [http://localhost:8080](http://localhost:8080) - login with pgadmin created credentials <br>The Postgres server is already registered<br><br>
 5. Stop:
    ```bash
    docker compose down
@@ -87,5 +91,5 @@ sh -c "chown -R 999:999 ./data/postgresql && chown -R 5050:5050 ./data/pgadmin"
 
 ## Author
 
-Anne S Pinheiro Lima
+Anne S. Pinheiro Lima
 [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima-16a607424/)

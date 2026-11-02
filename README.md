@@ -1,8 +1,8 @@
-# docker-compose-stacks
+# docker-compose-collection
 
 Ready-to-use docker-compose stacks, pre-configured with data persistence
 
-> **Nota:** intended for personal and local use only
+> **Note:** intended for personal and local use only
 
 ## Requirements
 
@@ -11,27 +11,35 @@ Ready-to-use docker-compose stacks, pre-configured with data persistence
 
 ## Available stacks
 
-| Stack                                      | Description                                  |
-| ------------------------------------------ | -------------------------------------------- |
-| [postgres-pgadmin](./postgres-pgadmin)     | PostgreSQL + pgAdmin4, with data persistence |
-| [mariadb-phpmyadmin](./mariadb-phpmyadmin) | MariaDB + phpMyAdmin, with data persistence  |
+| Stack                                            | Description                                    |
+| ------------------------------------------------ | ---------------------------------------------- |
+| [postgres_pgadmin](./postgres_pgadmin)           | PostgreSQL + pgAdmin4, with data persistence   |
+| [mariadb_phpmyadmin](./mariadb_phpmyadmin)       | MariaDB + phpMyAdmin, with data persistence    |
+| [mongodb_mongo-express](./mongodb_mongo-express) | MongoDB + mongo-express, with data persistence |
 
 ## Structure
 
 ```
-compose-stacks/
+docker-compose-collection/
 ├── README.md
-├── postgres-pgadmin/
+│
+├── postgres_pgadmin/
 │   ├── docker-compose.yml
 │   └── README.md
-├── mariadb-phpmyadmin/
+│
+├── mariadb_phpmyadmin/
 │   ├── docker-compose.yml
 │   └── README.md
+│
+├── mongodb_mongo-express/
+│   ├── docker-compose.yml
+│   └── README.md
+│
 └── (future stacks...)
 ```
 
 Each stack has its own folder with `docker-compose.yml` <br>
-And a stack-specific README covering ports, variables, and volumes
+With stack-specific README covering ports, variables and volumes
 
 ## Author
 

@@ -1,4 +1,4 @@
-name: mariadb-phpmyadmin
+name: mariadb_phpmyadmin
 services:
   mariadb:
     container_name: local-mariadb
@@ -14,13 +14,7 @@ services:
       - mariadmin-network
     restart: unless-stopped
     healthcheck:
-      test:
-        [
-          'CMD',
-          'healthcheck.sh',
-          '--connect',
-          '--innodb_initialized',
-        ]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
       retries: 3

@@ -1,8 +1,8 @@
-# mariadb-phpmyadmin
+# mariadb_phpmyadmin
 
 MariaDB + phpMyAdmin with data persistence
 
-> **Nota:** intended for personal and local use only
+> **Note:** intended for personal and local use only
 
 ## Requirements
 
@@ -32,8 +32,8 @@ Modifiable variables (`MARIADB_ROOT_PASSWORD`, `MARIADB_DATABASE`)
 | MariaDB    | 3306 |
 | phpMyAdmin | 8081 |
  
-<br>
 Modifiable variables in order (`MARIADB_PORT`, `PHPMYADMIN_PORT`)
+> Example changing host port: `${MARIADB_PORT:-<new_port>}:3306`
  
 ## Data persistence
  
@@ -42,6 +42,7 @@ Data is stored locally in:
 - `./data/mariadb` (MariaDB)
 This path is also modifiable<br>
 Edit the `volumes:` section in `docker-compose.yml`
+> Example changing volume: `./your/new/path:/var/lib/mysql`
  
 ## Usage
  
@@ -77,5 +78,5 @@ sh -c "chown -R 999:999 ./data/mariadb"
  
 ## Author
  
-Anne S Pinheiro Lima
+Anne S. Pinheiro Lima
 [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima-16a607424/)

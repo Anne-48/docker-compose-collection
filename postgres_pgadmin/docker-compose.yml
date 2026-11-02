@@ -1,4 +1,4 @@
-name: postgres-pgadmin
+name: postgres_pgadmin
 services:
   postgres:
     container_name: local-postgres
@@ -17,8 +17,8 @@ services:
     healthcheck:
       test:
         [
-          'CMD-SHELL',
-          'pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-dbLocal}',
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-dbLocal}",
         ]
       interval: 10s
       timeout: 5s
