@@ -64,7 +64,11 @@ Edit the `volumes:` section in `docker-compose.yml`
    ```bash
    docker compose ps
    ```
-4. Access mongo-express at [http://localhost:8081](http://localhost:8081) - log in with the mongo-express user/password created<br><br>
+4. Access mongo-express at [http://localhost:8081](http://localhost:8081)<br>Log-in with the mongo-express user/password created.<br><br>
+   Or to log in directly to MongoDB from the CLI:
+   ```bash
+   docker exec -it local-mongodb mongosh -u admin -p admin123 --authenticationDatabase admin
+   ```
 5. Stop:
    ```bash
    docker compose down
