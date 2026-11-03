@@ -15,7 +15,8 @@ Pre-configured with mongo-express connected to the local MongoDB server with dat
 ## What's included
 
 - **mongodb** - MongoDB Community Server, with healthcheck. Version `7.0.45-ubi8`
-- **mongo-express** - Web UI auto-connected to the `mongodb` service. Latest version
+- **mongo-express** - Web UI auto-connected to the `mongodb` service. Latest version.
+  > **Warning:** mongo-express has not been maintained since 2024. Using the CLI is recommended
 
 ## Default config
 
