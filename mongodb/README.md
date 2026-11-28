@@ -151,16 +151,23 @@ podman compose up -d
 podman compose ps
 ```
 
-To wipe the data, delete the folder:
+To wipe the container and the data:
 
 ```bash
+podman compose down
 podman unshare rm -rf ./data
 ```
 
-If Podman cannot resolve the image name, add this line to `~/.config/containers/registries.conf` (create it if you don't have the path):
+<br>If Podman cannot resolve the image name, add this line to `~/.config/containers/registries.conf` (create it if you don't have the path):
 
 ```toml
 unqualified-search-registries = ["docker.io"]
+```
+
+Or write the full image name in `docker-compose.yml`, for example:
+
+```yaml
+image: docker.io/mongodb/mongodb-community-server:7.0.45-ubi8
 ```
 
 ## Author
