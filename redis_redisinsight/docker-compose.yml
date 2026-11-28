@@ -1,0 +1,52 @@
+name: redis_redisinsight
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
+services:
+  redis:
+    container_name: local-redis
+    image: redis:8
+    # no data is saved to disk, everything is lost when the container stops
+    command:
+      [
+        "redis-server",
+        "--requirepass",
+        "${REDIS_PASSWORD}",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+      ]
+    environment:
+      # redis-cli reads the password from here, so it is not repeated in the commands
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    # uncomment to keep the redis data on your machine (see the README)
+    # volumes:
+    #   - ./data/redis:/data
+    ports:
+      - ${BIND_IP}:${REDIS_PORT}:6379
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  redisinsight:
+    container_name: local-redisinsight
+    image: redis/redisinsight:latest
+    environment:
+      # connection to the redis service, already registered in the interface
+      RI_REDIS_HOST: redis
+      RI_REDIS_PORT: 6379
+      RI_REDIS_ALIAS: Redis Local
+      RI_REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - ${REDINSIGHT_DATA}:/data
+    ports:
+      - ${BIND_IP}:${REDINSIGHT_PORT}:5540
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
