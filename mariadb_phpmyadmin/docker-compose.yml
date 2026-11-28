@@ -1,15 +1,19 @@
 name: mariadb_phpmyadmin
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
 services:
   mariadb:
     container_name: local-mariadb
     image: mariadb:11
     environment:
-      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-admin123}
-      MARIADB_DATABASE: ${MARIADB_DATABASE:-dbLocal}
+      MARIADB_ROOT_PASSWORD: ${MARIA_PASSWORD}
+      MARIADB_DATABASE: ${MARIA_DB}
     volumes:
-      - ./data/mariadb:/var/lib/mysql
+      - ${MARIA_DATA}:/var/lib/mysql
     ports:
-      - ${MARIADB_PORT:-3306}:3306
+      - ${BIND_IP}:${MARIA_PORT}:3306
     networks:
       - mariadmin-network
     restart: unless-stopped
@@ -26,7 +30,7 @@ services:
       PMA_HOST: mariadb
       PMA_PORT: 3306
     ports:
-      - ${PHPMYADMIN_PORT:-8082}:80
+      - ${BIND_IP}:${PHPMYADMIN_PORT}:80
     networks:
       - mariadmin-network
     restart: unless-stopped
