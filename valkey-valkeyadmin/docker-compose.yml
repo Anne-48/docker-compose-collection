@@ -1,0 +1,53 @@
+name: valkey_valkeyadmin
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
+services:
+  valkey:
+    container_name: local-valkey
+    image: valkey/valkey:9
+    # no data is saved to disk, everything is lost when the container stops
+    command:
+      [
+        "valkey-server",
+        "--requirepass",
+        "${VALKEY_PASSWORD}",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+      ]
+    environment:
+      # valkey-cli reads the password from here, so it is not repeated in the commands
+      VALKEYCLI_AUTH: ${VALKEY_PASSWORD}
+    # uncomment to keep the valkey data on your machine (see the README)
+    # volumes:
+    #   - ./data/valkey:/data
+    ports:
+      - ${BIND_IP}:${VALKEY_PORT}:6379
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  valkeyadmin:
+    container_name: local-valkeyadmin
+    image: valkey/valkey-admin:latest
+    environment:
+      DEPLOYMENT_MODE: Web
+      # connection to the valkey service
+      VALKEY_HOST: valkey
+      VALKEY_PORT: 6379
+      VALKEY_AUTH_TYPE: password
+      VALKEY_USERNAME: default
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD}
+      VALKEY_TLS: "false"
+    ports:
+      - ${BIND_IP}:${VALKEYADMIN_PORT}:8080
+    restart: unless-stopped
+    depends_on:
+      valkey:
+        condition: service_healthy

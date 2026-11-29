@@ -13,12 +13,14 @@ Ready-to-use docker-compose stacks for local development, configured through `.e
 
 ## Available stacks
 
-| Stack                                      | Description                                  |
-| ------------------------------------------ | -------------------------------------------- |
-| [mariadb_phpmyadmin](./mariadb_phpmyadmin) | MariaDB + phpMyAdmin, with data persistence  |
-| [mongodb](./mongodb)                       | MongoDB, with data persistence               |
-| [postgres_pgadmin](./postgres_pgadmin)     | PostgreSQL + pgAdmin4, with data persistence |
-| [redis_redisinsight](./redis_redisinsight) | Redis + Redis Insight, Redis in memory       |
+| Stack                                      | Description                                                                                   |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| [mailpit](./mailpit)                       | Mailpit, a local email inbox: catches the emails your app sends instead of delivering them    |
+| [mariadb_phpmyadmin](./mariadb_phpmyadmin) | MariaDB (MySQL-compatible database) + phpMyAdmin (web UI to manage it), with data persistence |
+| [mongodb](./mongodb)                       | MongoDB (document NoSQL database), with data persistence                                      |
+| [postgres_pgadmin](./postgres_pgadmin)     | PostgreSQL (relational database) + pgAdmin4 (web UI to manage it), with data persistence      |
+| [redis_redisinsight](./redis_redisinsight) | Redis (in-memory key-value store, used for cache) + Redis Insight (web UI to browse it)       |
+| [valkey_valkeyadmin](./valkey_valkeyadmin) | Valkey (open-source Redis fork) + Valkey Admin (web UI to browse it)                          |
 
 ## Security
 
@@ -30,6 +32,10 @@ To expose a stack to your network, set `BIND_IP=0.0.0.0`, and change the default
 ```
 docker-compose-collection/
 ├── README.md
+│
+├── mailpit/
+│   ├── docker-compose.yml
+│   └── README.md
 │
 ├── mariadb_phpmyadmin/
 │   ├── docker-compose.yml
@@ -51,10 +57,15 @@ docker-compose-collection/
 │   ├── .env.example
 │   └── README.md
 │
+├── valkey_valkeyadmin/
+│   ├── docker-compose.yml
+│   ├── .env.example
+│   └── README.md
+│
 └── (future stacks...)
 ```
 
-Each stack has its own folder with `docker-compose.yml` and `.env.example` (copy it to `.env`) <br>
+Each stack has its own folder with `docker-compose.yml` and `.env.example` (copy it to `.env`), except `mailpit`, which has no `.env` <br>
 With stack-specific README covering variables, ports and volumes
 
 ## Author
