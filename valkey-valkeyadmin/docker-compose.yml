@@ -45,6 +45,7 @@ services:
       VALKEY_USERNAME: default
       VALKEY_PASSWORD: ${VALKEY_PASSWORD}
       VALKEY_TLS: "false"
+      VALKEY_ENDPOINT_TYPE: node
     ports:
       - ${BIND_IP}:${VALKEYADMIN_PORT}:8080
     restart: unless-stopped
