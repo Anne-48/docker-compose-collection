@@ -4,8 +4,6 @@
 
 MongoDB with data persistence
 
-> **Note:** intended for personal and local use only
-
 ## Requirements
 
 - Docker

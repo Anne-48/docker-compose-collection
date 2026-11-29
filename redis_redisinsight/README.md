@@ -4,8 +4,6 @@ Redis + Redis Insight<br>
 Pre-configured with Redis Insight connected to the Redis server<br>
 Redis keeps data only in memory, Redis Insight data (accepted terms and settings) is persisted
 
-> **Note:** intended for personal and local use only
-
 ## Requirements
 
 - Docker
