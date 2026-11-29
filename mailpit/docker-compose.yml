@@ -1,0 +1,23 @@
+name: mailpit
+
+# ports are bound to 127.0.0.1 (only this machine), replace it with 0.0.0.0 in the ports to open to your network
+
+services:
+  mailpit:
+    container_name: local-mailpit
+    image: axllent/mailpit:latest
+    environment:
+      # accept any smtp username and password, so apps that always send credentials still work
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      # smtp <new_port>:1025
+      - 127.0.0.1:1025:1025
+      # web inbox <new_port>:8025
+      - 127.0.0.1:8025:8025
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
