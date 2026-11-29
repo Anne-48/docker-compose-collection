@@ -1,0 +1,26 @@
+name: meilisearch
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
+services:
+  meilisearch:
+    container_name: local-meilisearch
+    image: getmeili/meilisearch:v1
+    environment:
+      # development mode enables the web dashboard at the root url
+      MEILI_ENV: development
+      # key used to authenticate every request to the api
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      # do not send usage statistics to Meilisearch
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - ${MEILI_DATA}:/meili_data
+    ports:
+      - ${BIND_IP}:${MEILI_PORT}:7700
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:7700/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
