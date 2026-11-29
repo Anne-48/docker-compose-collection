@@ -1,0 +1,27 @@
+name: couchdb
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
+services:
+  couchdb:
+    container_name: local-couchdb
+    image: couchdb:3
+    environment:
+      # admin user, CouchDB 3 does not start without one
+      COUCHDB_USER: ${COUCHDB_USER}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD}
+    volumes:
+      # single node setup, creates the system databases (_users, _replicator) on its own
+      # do not add :ro here, the container exits without any message
+      - ./single-node.ini:/opt/couchdb/etc/local.d/10-single-node.ini
+      - ${COUCHDB_DATA}:/opt/couchdb/data
+    ports:
+      # api and web UI (Fauxton) at /_utils
+      - ${BIND_IP}:${COUCHDB_PORT}:5984
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5984/_up"]
+      interval: 10s
+      timeout: 5s
+      retries: 3

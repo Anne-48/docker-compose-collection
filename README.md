@@ -13,16 +13,18 @@ Ready-to-use docker-compose stacks for local development, configured through `.e
 
 ## Available stacks
 
-| Stack                                      | Description                                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| [garage](./garage)                         | Garage (S3-compatible object storage, like Amazon S3) with built-in web UI, with data persistence |
-| [mailpit](./mailpit)                       | Mailpit, a local email inbox: catches the emails your app sends instead of delivering them        |
-| [mariadb_phpmyadmin](./mariadb_phpmyadmin) | MariaDB (MySQL-compatible database) + phpMyAdmin (web UI to manage it), with data persistence     |
-| [mongodb](./mongodb)                       | MongoDB (document NoSQL database), with data persistence                                          |
-| [natsjetstream_nui](./natsjetstream_nui)   | NATS with JetStream (messaging and streaming) + NUI (web UI to browse it), with data persistence  |
-| [postgres_pgadmin](./postgres_pgadmin)     | PostgreSQL (relational database) + pgAdmin4 (web UI to manage it), with data persistence          |
-| [redis_redisinsight](./redis_redisinsight) | Redis (in-memory key-value store, used for cache) + Redis Insight (web UI to browse it)           |
-| [valkey_valkeyadmin](./valkey_valkeyadmin) | Valkey (open-source Redis fork) + Valkey Admin (web UI to browse it)                              |
+| Stack                                      | Description                                                                                                            |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| [couchdb](./couchdb)                       | CouchDB (document NoSQL database over HTTP) with built-in web UI (Fauxton), with data persistence                      |
+| [garage](./garage)                         | Garage (S3-compatible object storage, like Amazon S3) with built-in web UI, with data persistence                      |
+| [mailpit](./mailpit)                       | Mailpit, a local email inbox: catches the emails your app sends instead of delivering them                             |
+| [mariadb_phpmyadmin](./mariadb_phpmyadmin) | MariaDB (MySQL-compatible database) + phpMyAdmin (web UI to manage it), with data persistence                          |
+| [meilisearch](./meilisearch)               | Meilisearch (search engine with typo tolerance, filters and facets) with built-in web dashboard, with data persistence |
+| [mongodb](./mongodb)                       | MongoDB (document NoSQL database), with data persistence                                                               |
+| [natsjetstream_nui](./natsjetstream_nui)   | NATS with JetStream (messaging and streaming) + NUI (web UI to browse it), with data persistence                       |
+| [postgres_pgadmin](./postgres_pgadmin)     | PostgreSQL (relational database) + pgAdmin4 (web UI to manage it), with data persistence                               |
+| [redis_redisinsight](./redis_redisinsight) | Redis (in-memory key-value store, used for cache) + Redis Insight (web UI to browse it)                                |
+| [valkey_valkeyadmin](./valkey_valkeyadmin) | Valkey (open-source Redis fork) + Valkey Admin (web UI to browse it)                                                   |
 
 ## Security
 
@@ -35,6 +37,12 @@ To expose a stack to your network, set `BIND_IP=0.0.0.0`, and change the default
 docker-compose-collection/
 ├── README.md
 │
+├── couchdb/
+│   ├── docker-compose.yml
+│   ├── single-node.ini
+│   ├── .env.example
+│   └── README.md
+│
 ├── garage/
 │   ├── docker-compose.yml
 │   ├── garage.toml
@@ -46,6 +54,11 @@ docker-compose-collection/
 │   └── README.md
 │
 ├── mariadb_phpmyadmin/
+│   ├── docker-compose.yml
+│   ├── .env.example
+│   └── README.md
+│
+├── meilisearch/
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   └── README.md
@@ -84,7 +97,7 @@ With stack-specific README covering variables, ports and volumes
 ## Author
 
 Anne S. Pinheiro Lima&nbsp;
-[Portfolio](https://anne48.dev/rm) · [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima-16a607424/)<br><br>
+[Portfolio](https://anne48.dev/rm) · [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima/)<br><br>
 
 ## License
 
