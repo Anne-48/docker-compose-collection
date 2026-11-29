@@ -145,4 +145,4 @@ image: docker.io/dxflrs/garage:v2.6.0
 ## Author
 
 Anne S. Pinheiro Lima&nbsp;
-[Portfolio](https://anne48.dev/rm) · [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima-16a607424/)
+[Portfolio](https://anne48.dev/rm) · [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima/)

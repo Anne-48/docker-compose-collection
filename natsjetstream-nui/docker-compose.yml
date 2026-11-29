@@ -1,0 +1,48 @@
+name: natsjetstream_nui
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
+services:
+  nats:
+    container_name: local-nats
+    image: nats:2-alpine
+    # -js turns JetStream on, -sd is where it saves the data, -m is the http monitoring port
+    command:
+      [
+        "-js",
+        "-sd",
+        "/data",
+        "-m",
+        "8222",
+        "--user",
+        "${NATS_USER}",
+        "--pass",
+        "${NATS_PASSWORD}",
+      ]
+    volumes:
+      - ${NATS_DATA}:/data
+    ports:
+      # client port, where your app connects
+      - ${BIND_IP}:${NATS_PORT}:4222
+      # http monitoring
+      - ${BIND_IP}:${NATS_MONITOR_PORT}:8222
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  nui:
+    container_name: local-nui
+    image: ghcr.io/nats-nui/nui:latest
+    volumes:
+      # saved connections of the UI
+      - ${NUI_DATA}:/db
+    ports:
+      - ${BIND_IP}:${NUI_PORT}:31311
+    restart: unless-stopped
+    depends_on:
+      nats:
+        condition: service_healthy

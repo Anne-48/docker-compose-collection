@@ -13,15 +13,16 @@ Ready-to-use docker-compose stacks for local development, configured through `.e
 
 ## Available stacks
 
-| Stack                                      | Description                                                                                   |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| [garage](./garage)                         | Garage (S3-compatible object storage) with built-in web UI, with data persistence             |
-| [mailpit](./mailpit)                       | Mailpit, a local email inbox: catches the emails your app sends instead of delivering them    |
-| [mariadb_phpmyadmin](./mariadb_phpmyadmin) | MariaDB (MySQL-compatible database) + phpMyAdmin (web UI to manage it), with data persistence |
-| [mongodb](./mongodb)                       | MongoDB (document NoSQL database), with data persistence                                      |
-| [postgres_pgadmin](./postgres_pgadmin)     | PostgreSQL (relational database) + pgAdmin4 (web UI to manage it), with data persistence      |
-| [redis_redisinsight](./redis_redisinsight) | Redis (in-memory key-value store, used for cache) + Redis Insight (web UI to browse it)       |
-| [valkey_valkeyadmin](./valkey_valkeyadmin) | Valkey (open-source Redis fork) + Valkey Admin (web UI to browse it)                          |
+| Stack                                      | Description                                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [garage](./garage)                         | Garage (S3-compatible object storage, like Amazon S3) with built-in web UI, with data persistence |
+| [mailpit](./mailpit)                       | Mailpit, a local email inbox: catches the emails your app sends instead of delivering them        |
+| [mariadb_phpmyadmin](./mariadb_phpmyadmin) | MariaDB (MySQL-compatible database) + phpMyAdmin (web UI to manage it), with data persistence     |
+| [mongodb](./mongodb)                       | MongoDB (document NoSQL database), with data persistence                                          |
+| [natsjetstream_nui](./natsjetstream_nui)   | NATS with JetStream (messaging and streaming) + NUI (web UI to browse it), with data persistence  |
+| [postgres_pgadmin](./postgres_pgadmin)     | PostgreSQL (relational database) + pgAdmin4 (web UI to manage it), with data persistence          |
+| [redis_redisinsight](./redis_redisinsight) | Redis (in-memory key-value store, used for cache) + Redis Insight (web UI to browse it)           |
+| [valkey_valkeyadmin](./valkey_valkeyadmin) | Valkey (open-source Redis fork) + Valkey Admin (web UI to browse it)                              |
 
 ## Security
 
@@ -50,6 +51,11 @@ docker-compose-collection/
 │   └── README.md
 │
 ├── mongodb/
+│   ├── docker-compose.yml
+│   ├── .env.example
+│   └── README.md
+│
+├── natsjetstream_nui/
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   └── README.md

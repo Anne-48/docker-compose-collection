@@ -171,4 +171,4 @@ image: docker.io/mongodb/mongodb-community-server:7.0.45-ubi8
 ## Author
 
 Anne S. Pinheiro Lima&nbsp;
-[Portfolio](https://anne48.dev/rm) · [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima-16a607424/)
+[Portfolio](https://anne48.dev/rm) · [LinkedIn](https://www.linkedin.com/in/anne-s-pinheiro-lima/)
