@@ -1,0 +1,24 @@
+name: garage
+
+# variables are read from the .env file (copy .env.example to .env)
+# ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
+
+services:
+  garage:
+    container_name: local-garage
+    image: dxflrs/garage:v2.6.0
+    # single node, creates the bucket and the access key from the variables below on the first start
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    environment:
+      GARAGE_DEFAULT_BUCKET: ${GARAGE_BUCKET}
+      GARAGE_DEFAULT_ACCESS_KEY: ${GARAGE_ACCESS_KEY}
+      GARAGE_DEFAULT_SECRET_KEY: ${GARAGE_SECRET_KEY}
+      GARAGE_RPC_SECRET: ${GARAGE_RPC_SECRET}
+      GARAGE_ADMIN_TOKEN: ${GARAGE_ADMIN_TOKEN}
+    volumes:
+      - ./garage.toml:/etc/garage.toml:ro
+      - ${GARAGE_DATA}:/var/lib/garage
+    ports:
+      - ${BIND_IP}:${GARAGE_S3_PORT}:3900
+      - ${BIND_IP}:${GARAGE_ADMIN_PORT}:3903
+    restart: unless-stopped

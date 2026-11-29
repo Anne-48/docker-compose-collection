@@ -1,4 +1,4 @@
-name: mongodb_mongo-express
+name: mongodb
 
 # variables are read from the .env file (copy .env.example to .env)
 # ports are bound to 127.0.0.1 (only this machine), set BIND_IP=0.0.0.0 in .env to open to your network
